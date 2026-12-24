@@ -1,0 +1,6 @@
+{
+  "name": "Dhanbad Woodcraft",
+  "description": "Handcrafted solid wood furniture built for generations in Nichitpur Township, Tetulmari, Dhanbad, Jharkhand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
