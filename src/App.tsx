@@ -2,7 +2,7 @@ import { CheckCircle2, ShoppingBag } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { CartDrawer } from './components/CartDrawer';
 import { Footer } from './components/Footer';
-import { Header } from './components/Header';
+import { Header, TopNavTarget } from './components/Header';
 import { QuickViewModal } from './components/QuickViewModal';
 import { AddToCartOptions, CartProvider, useCart } from './context/CartContext';
 import { StoreProvider } from './context/StoreContext';
@@ -77,9 +77,9 @@ function StorefrontShell() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Scroll smoothly to a category section on #home after route transition completes
+  // Scroll smoothly to any target section anchor after route transition completes
   useEffect(() => {
-    if (!pendingScrollSectionId || currentRoute !== 'home') return;
+    if (!pendingScrollSectionId) return;
 
     const frameId = window.requestAnimationFrame(() => {
       const target = document.getElementById(pendingScrollSectionId);
@@ -155,6 +155,79 @@ function StorefrontShell() {
     [currentRoute]
   );
 
+  // Sleek Top Header Navigation (HOME, ABOUT US, CATALOG, CONTACT US, BOOK NOW)
+  const handleTopNavSelect = useCallback(
+    (target: TopNavTarget) => {
+      if (target === 'home') {
+        setActiveTopCategory('All');
+        setPendingScrollSectionId(null);
+        if (currentRoute === 'home') {
+          const hero = document.getElementById('home-top');
+          if (hero) {
+            hero.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+        navigate('home');
+        return;
+      }
+
+      if (target === 'catalog') {
+        if (currentRoute === 'shop') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+        if (currentRoute === 'home') {
+          const catalogEl = document.getElementById('catalog-section');
+          if (catalogEl) {
+            catalogEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+        }
+        setActiveTopCategory('All');
+        setPendingScrollSectionId('catalog-section');
+        setCurrentRoute('home');
+        if (window.location.hash !== '#home') {
+          window.history.pushState(null, '', '#home');
+        }
+        return;
+      }
+
+      if (target === 'about') {
+        setActiveTopCategory('All');
+        if (currentRoute === 'about') {
+          document
+            .getElementById('about-section')
+            ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+        setPendingScrollSectionId('about-section');
+        setCurrentRoute('about');
+        if (window.location.hash !== '#about') {
+          window.location.hash = '#about';
+        }
+        return;
+      }
+
+      // target === 'contact' (also used by BOOK NOW)
+      setActiveTopCategory('All');
+      if (currentRoute === 'contact') {
+        document
+          .getElementById('contact-section')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
+      setPendingScrollSectionId('contact-section');
+      setCurrentRoute('contact');
+      if (window.location.hash !== '#contact') {
+        window.location.hash = '#contact';
+      }
+    },
+    [currentRoute, navigate]
+  );
+
   const handleSearchSubmit = useCallback((query: string) => {
     setSearchQuery(query);
     setSelectedCategory('All');
@@ -211,6 +284,7 @@ function StorefrontShell() {
         onSearchChange={setSearchQuery}
         onSearchSubmit={handleSearchSubmit}
         onNavigate={(route) => navigate(route)}
+        onTopNavSelect={handleTopNavSelect}
         onSelectTopCategory={handleSelectTopCategory}
         onOpenCart={openCart}
       />

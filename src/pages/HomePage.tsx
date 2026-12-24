@@ -33,7 +33,10 @@ export function HomePage({ onNavigate, onQuickView, onAddToCart }: HomePageProps
   return (
     <div>
       {/* 1. Clean Compact Hero */}
-      <section className="wood-grain-subtle border-b border-cream-border">
+      <section
+        id="home-top"
+        className="scroll-mt-24 wood-grain-subtle border-b border-cream-border"
+      >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 lg:py-12">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
             <div className="lg:col-span-6 flex flex-col justify-center">
@@ -117,7 +120,10 @@ export function HomePage({ onNavigate, onQuickView, onAddToCart }: HomePageProps
       </section>
 
       {/* 3. All 11 Category Rows (Live Synced Catalog) */}
-      <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-14">
+      <section
+        id="catalog-section"
+        className="scroll-mt-24 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16 space-y-14"
+      >
         {CATEGORY_OVERVIEWS.map((meta) => {
           const categoryItems = products.filter((p) => p.category === meta.category);
           if (categoryItems.length === 0) return null;

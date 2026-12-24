@@ -40,7 +40,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
   const [imgFailed, setImgFailed] = useState(false);
 
   return (
-    <div>
+    <div id="about-section" className="scroll-mt-24">
       {/* Editorial Intro */}
       <section className="wood-grain-subtle border-b border-cream-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">

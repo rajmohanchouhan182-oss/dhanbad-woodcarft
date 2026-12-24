@@ -65,7 +65,10 @@ export function ContactPage() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div
+      id="contact-section"
+      className="scroll-mt-24 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 lg:py-16"
+    >
       <div className="border-b border-cream-border pb-8">
         <p className="text-xs font-semibold tracking-[0.12em] uppercase text-teak">
           Visit Workshop & Contact
