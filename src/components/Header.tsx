@@ -47,7 +47,7 @@ export function Header({
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const displayPhone = settings.whatsappPhone.replace(/-/g, ' ');
+  const displayPhone = settings.contactPhone.replace(/-/g, ' ');
 
   const isNavActive = (id: TopNavTarget): boolean => {
     if (id === 'home') return currentRoute === 'home';

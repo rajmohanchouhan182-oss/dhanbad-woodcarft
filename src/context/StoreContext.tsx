@@ -43,7 +43,9 @@ export interface CustomerInquiry {
 }
 
 export interface StoreSettings {
+  contactPhone: string;
   whatsappPhone: string;
+  contactEmail: string;
   workshopAddress: string;
   repeatDiscountMin: number;
   repeatDiscountMax: number;
@@ -88,7 +90,9 @@ export interface NewInquiryInput {
 }
 
 export const DEFAULT_STORE_SETTINGS: StoreSettings = {
+  contactPhone: BRAND.phoneDisplay,
   whatsappPhone: BRAND.phoneDisplay,
+  contactEmail: BRAND.email,
   workshopAddress: BRAND.address,
   repeatDiscountMin: DEFAULT_PRICING_CONFIG.repeatDiscountMin,
   repeatDiscountMax: DEFAULT_PRICING_CONFIG.repeatDiscountMax,
@@ -178,10 +182,20 @@ function loadStoredSettings(): StoreSettings {
     if (!raw) return { ...DEFAULT_STORE_SETTINGS };
     const parsed = JSON.parse(raw) as Partial<StoreSettings>;
     const merged: StoreSettings = {
+      contactPhone:
+        typeof parsed.contactPhone === 'string' && parsed.contactPhone.trim().length >= 8
+          ? parsed.contactPhone.trim()
+          : typeof parsed.whatsappPhone === 'string' && parsed.whatsappPhone.trim().length >= 8
+            ? parsed.whatsappPhone.trim()
+            : DEFAULT_STORE_SETTINGS.contactPhone,
       whatsappPhone:
         typeof parsed.whatsappPhone === 'string' && parsed.whatsappPhone.trim().length >= 8
           ? parsed.whatsappPhone.trim()
           : DEFAULT_STORE_SETTINGS.whatsappPhone,
+      contactEmail:
+        typeof parsed.contactEmail === 'string' && parsed.contactEmail.trim().length >= 5
+          ? parsed.contactEmail.trim()
+          : DEFAULT_STORE_SETTINGS.contactEmail,
       workshopAddress:
         typeof parsed.workshopAddress === 'string' && parsed.workshopAddress.trim().length >= 5
           ? parsed.workshopAddress.trim()
@@ -444,10 +458,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
           : Math.max(nextMin, prev.repeatDiscountMax);
 
       const nextSettings: StoreSettings = {
+        contactPhone:
+          updates.contactPhone !== undefined && updates.contactPhone.trim().length >= 8
+            ? updates.contactPhone.trim()
+            : prev.contactPhone,
         whatsappPhone:
           updates.whatsappPhone !== undefined && updates.whatsappPhone.trim().length >= 8
             ? updates.whatsappPhone.trim()
             : prev.whatsappPhone,
+        contactEmail:
+          updates.contactEmail !== undefined && updates.contactEmail.trim().length >= 5
+            ? updates.contactEmail.trim()
+            : prev.contactEmail,
         workshopAddress:
           updates.workshopAddress !== undefined && updates.workshopAddress.trim().length >= 5
             ? updates.workshopAddress.trim()
@@ -499,9 +521,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   );
 
   const phoneHref = useMemo(() => {
-    const digits = normalizeWhatsAppDigits(settings.whatsappPhone);
+    const digits = normalizeWhatsAppDigits(settings.contactPhone || settings.whatsappPhone);
     return `tel:+${digits}`;
-  }, [settings.whatsappPhone]);
+  }, [settings.contactPhone, settings.whatsappPhone]);
 
   const value: StoreContextValue = useMemo(
     () => ({

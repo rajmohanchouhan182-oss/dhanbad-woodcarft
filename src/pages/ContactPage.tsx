@@ -107,7 +107,7 @@ export function ContactPage() {
                     href={phoneHref}
                     className="mt-0.5 inline-block hover:text-teak transition-colors tabular-nums"
                   >
-                    {settings.whatsappPhone}
+                    {settings.contactPhone}
                   </a>
                 </div>
               </div>
@@ -117,10 +117,10 @@ export function ContactPage() {
                 <div>
                   <p className="font-semibold text-walnut">Email</p>
                   <a
-                    href={BRAND.emailHref}
+                    href={`mailto:${settings.contactEmail}`}
                     className="mt-0.5 inline-block hover:text-teak transition-colors"
                   >
-                    {BRAND.email}
+                    {settings.contactEmail}
                   </a>
                 </div>
               </div>

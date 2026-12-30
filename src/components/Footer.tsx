@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowUpRight, Lock, Mail, MapPin, Phone } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { BRAND, RouteId } from '../data/brand';
 import { CATEGORIES, Category, WoodGradeId } from '../data/products';
@@ -52,13 +52,16 @@ export function Footer({ onNavigate }: FooterProps) {
                   href={phoneHref}
                   className="hover:text-amber transition-colors tabular-nums"
                 >
-                  {settings.whatsappPhone}
+                  {settings.contactPhone}
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-amber" aria-hidden="true" />
-                <a href={BRAND.emailHref} className="hover:text-amber transition-colors">
-                  {BRAND.email}
+                <a
+                  href={`mailto:${settings.contactEmail}`}
+                  className="hover:text-amber transition-colors"
+                >
+                  {settings.contactEmail}
                 </a>
               </div>
             </div>
@@ -223,23 +226,24 @@ export function Footer({ onNavigate }: FooterProps) {
           </div>
         </div>
 
-        {/* Bottom Copyright + Discreet Admin Link */}
-        <div className="mt-12 pt-6 border-t border-cream/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs text-amber-soft/80">
+        {/* Bottom Copyright + Highlighted Admin Panel Button */}
+        <div className="mt-12 pt-6 border-t border-cream/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-amber-soft/80">
           <p>
             © {new Date().getFullYear()} {BRAND.name} · {settings.workshopAddress} ·{' '}
-            {settings.whatsappPhone}
+            {settings.contactPhone}
           </p>
-          <div className="flex flex-wrap items-center gap-4 text-amber-soft/70">
+          <div className="flex flex-wrap items-center gap-4 text-amber-soft/75">
             <span>Direct WhatsApp order & timber quote verification enabled</span>
             <a
-              href="#admin"
+              href="/admin"
               onClick={(e) => {
                 e.preventDefault();
                 onNavigate('admin');
               }}
-              className="text-amber-soft/60 hover:text-cream underline underline-offset-4 transition-colors"
+              className="inline-flex items-center gap-2 rounded-lg border border-amber/70 bg-amber-soft px-4 py-2 text-xs font-bold tracking-[0.06em] uppercase text-walnut shadow-sm transition-colors hover:bg-cream hover:border-cream whitespace-nowrap shrink-0"
             >
-              Admin
+              <Lock className="h-3.5 w-3.5 text-walnut shrink-0" aria-hidden="true" />
+              <span>Admin Panel</span>
             </a>
           </div>
         </div>
